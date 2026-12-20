@@ -398,16 +398,9 @@ def dog_body():
     star(176, 546, 23, BADGE)
     circle(176, 546, 6, CHEESE_D)
 
-    # waving paw, thumb-up style, toward the viewer
-    tline(150, 560, 170, 452, 46, INK)
-    tline(150, 560, 170, 452, 34, GOLD)
-    ellipse(172, 424, 38, 34, INK)
-    ellipse(172, 424, 30, 26, DOGCREAM)
-    for dx, dy in ((-16, -6), (-5, -14), (7, -14), (17, -5)):
-        ellipse(172 + dx, 414 + dy, 9, 8, INK)
-        ellipse(172 + dx, 414 + dy, 5, 4, PINK)
-    ellipse(160, 440, 12, 9, INK)
-    ellipse(160, 440, 7, 5, PINK)
+    # arm of the waving paw
+    tline(150, 560, 172, 448, 50, INK)
+    tline(150, 560, 172, 448, 38, GOLD)
 
     # arm holding the ladder steady
     tline(372, 520, 452, 640, 46, INK)
@@ -457,12 +450,12 @@ def dog_head():
     ellipse(280, 314, 12, 8, mix(INK, WHITE, 0.45))
 
     # dopey open grin
-    ellipse(292, 378, 58, 33, INK)
-    rounded_rect(252, 348, 332, 360, 5, WHITE)
-    ellipse(346, 406, 30, 34, INK)
-    ellipse(346, 404, 24, 28, TONGUE)
-    ellipse(346, 396, 12, 16, mix(TONGUE, WHITE, 0.3))
-    tline(346, 386, 346, 420, 3, mix(TONGUE, INK, 0.25))
+    ellipse(294, 380, 68, 40, INK)
+    rounded_rect(250, 342, 340, 356, 5, WHITE)
+    ellipse(332, 402, 30, 34, INK)
+    ellipse(332, 400, 24, 28, TONGUE)
+    ellipse(332, 392, 11, 15, mix(TONGUE, WHITE, 0.3))
+    tline(332, 382, 332, 418, 3, mix(TONGUE, INK, 0.25))
 
     # half-closed blissful eyes
     for cx, cy in ((222, 280), (322, 274)):
@@ -485,6 +478,15 @@ def dog_head():
     ellipse(280, 208, 86, 18, NAVY_D)
     rect(180, 186, 330, 196, NAVY_D)
     star(246, 170, 19, BADGE)
+
+    # big enthusiastic thumbs-up paw, in front of everything
+    ellipse(172, 420, 48, 43, INK)
+    ellipse(172, 420, 39, 34, DOGCREAM)
+    for dx, dy in ((-22, -6), (-8, -18), (8, -18), (22, -6)):
+        ellipse(172 + dx, 406 + dy, 12, 11, INK)
+        ellipse(172 + dx, 406 + dy, 7, 6, PINK)
+    ellipse(154, 444, 17, 12, INK)
+    ellipse(154, 444, 11, 7, PINK)
 
 
 def floor_details():
@@ -571,19 +573,24 @@ def raccoon():
     for ex in (728, 776):
         arc(ex, 400, 15, 11, 5, GREY_L, math.pi, 2 * math.pi)
         arc(ex, 388, 16, 8, 4, GREY_L, math.pi * 1.1, math.pi * 1.9)
-    ellipse(752, 432, 32, 24, INK)
-    ellipse(752, 432, 26, 19, GREY_L)
-    ellipse(722, 438, 20, 16, GREY_L)
-    ellipse(782, 438, 20, 16, GREY_L)
+    ellipse(752, 432, 30, 22, INK)
+    ellipse(752, 432, 25, 18, GREY_L)
+    ellipse(716, 442, 28, 24, INK)
+    ellipse(716, 442, 22, 18, GREY_L)
+    ellipse(788, 442, 28, 24, INK)
+    ellipse(788, 442, 22, 18, GREY_L)
+    arc(716, 442, 12, 10, 3, mix(GREY_L, INK, 0.25), 0.4, 2.4)
+    arc(788, 442, 12, 10, 3, mix(GREY_L, INK, 0.25), 0.7, 2.7)
     ellipse(752, 424, 10, 8, INK)
     ellipse(748, 421, 4, 3, mix(INK, WHITE, 0.5))
     arc(752, 436, 22, 12, 5, INK, 0.25, math.pi - 0.25)
 
     # cookie balanced on the head
-    circle(752, 336, 18, INK)
-    circle(752, 336, 14, COOKIE)
-    circle(746, 331, 4, COOKIE_D)
-    circle(757, 339, 3, COOKIE_D)
+    circle(752, 328, 23, INK)
+    circle(752, 328, 18, COOKIE)
+    circle(744, 321, 5, COOKIE_D)
+    circle(759, 333, 4, COOKIE_D)
+    circle(756, 319, 3, COOKIE_D)
 
     # bulging loot sack
     ellipse(852, 514, 42, 48, INK)
@@ -607,7 +614,8 @@ def raccoon():
 
 def flying_snacks():
     for cx, cy, cr, a0, a1 in ((600, 372, 15, 2.4, 3.9), (648, 336, 17, 2.5, 4.0),
-                              (692, 300, 14, 2.6, 4.1)):
+                              (692, 300, 14, 2.6, 4.1), (742, 262, 16, 2.5, 4.0),
+                              (786, 236, 15, 2.6, 4.1), (828, 264, 17, 2.4, 3.9)):
         arc(cx, cy, cr + 20, cr + 16, 4, INK, a0, a1)
         arc(cx, cy, cr + 30, cr + 24, 4, INK, a0 + 0.15, a1 - 0.15)
         circle(cx, cy, cr + 3, INK)
